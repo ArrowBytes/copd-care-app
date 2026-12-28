@@ -4,6 +4,8 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import axios from 'axios';
 
+const WEATHER_API_KEY = process.env.EXPO_PUBLIC_OPENWEATHER_API_KEY;
+
 export default function DashboardScreen() {
   const router = useRouter();
   const [weather, setWeather] = useState<any>(null);
@@ -14,11 +16,14 @@ export default function DashboardScreen() {
   }, []);
 
   const fetchWeather = async () => {
+    if (!WEATHER_API_KEY) {
+      setLoading(false);
+      return;
+    }
     try {
-      const API_KEY = 'REMOVED';
       const CITY = 'Manipal';
       const response = await axios.get(
-        `https://api.openweathermap.org/data/2.5/weather?q=${CITY}&units=metric&appid=${API_KEY}`
+        `https://api.openweathermap.org/data/2.5/weather?q=${CITY}&units=metric&appid=${WEATHER_API_KEY}`
       );
       setWeather(response.data);
       setLoading(false);

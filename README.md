@@ -57,6 +57,7 @@ A cross-platform app that helps COPD patients manage their condition day to day:
 - [Expo Go](https://expo.dev/go) on a phone, or an Android / iOS simulator
 - A Firebase project with Email/Password Auth and Firestore enabled
 - A Google Cloud API key with the Places API enabled
+- An OpenWeather API key, for the weather card
 
 ### Installation
 
@@ -64,7 +65,7 @@ A cross-platform app that helps COPD patients manage their condition day to day:
 git clone https://github.com/ArrowBytes/copd-care-app.git
 cd copd-care-app
 npm install
-cp .env.example .env        # add your Firebase and Google keys
+cp .env.example .env        # add your Firebase, Google and OpenWeather keys
 npx expo start
 ```
 
